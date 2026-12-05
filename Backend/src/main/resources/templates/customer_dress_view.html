@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+	<meta charset="UTF-8">
+
+	<title>Dress Details</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+	<style>
+		body {
+			background: #F7EAE0;
+		}
+
+		.card {
+			border: none;
+			border-radius: 15px;
+			box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+			background: #E8F5E9;
+			color: #4B1426;
+		}
+
+		img {
+			height: 500px;
+			object-fit: cover;
+			border-radius: 10px;
+		}
+
+		.price {
+			font-size: 30px;
+			font-weight: bold;
+			color: #d63384;
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<div class="container mt-5">
+
+		<div class="card p-4">
+
+			<div class="row">
+
+				<div class="col-md-5">
+
+					<img th:src="@{'/pimg/' + ${dress.dress_image}}" class="img-fluid w-100">
+
+				</div>
+
+				<div class="col-md-7">
+
+					<h2 th:text="${dress.dress_name}"></h2>
+
+					<hr>
+
+					<h5>
+
+						Category :
+
+						<span th:text="${dress.dress_category}"></span>
+
+					</h5>
+
+					<h5>
+
+						Size :
+
+						<span th:text="${dress.dress_size}"></span>
+
+					</h5>
+
+					<h5>
+
+						Color :
+
+						<span th:text="${dress.dress_color}"></span>
+
+					</h5>
+
+					<h2 class="price">
+
+						₹ <span th:text="${dress.dress_price}"></span>
+
+					</h2>
+
+					<h5>
+
+						Stock :
+
+						<span th:text="${dress.dress_stock}"></span>
+
+					</h5>
+
+					<p class="mt-3" th:text="${dress.dress_description}">
+					</p>
+
+					<div class="mt-4">
+
+						<a class="btn btn-success btn-lg" th:href="@{/customer/cart/add/{id}(id=${dress.dress_id})}">
+
+							<i class="bi bi-cart-plus"></i>
+
+							Add to Cart
+
+						</a>
+
+						<a class="btn btn-secondary btn-lg" th:href="@{/customer/dress}">
+
+							Back
+
+						</a>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</body>
+
+</html>

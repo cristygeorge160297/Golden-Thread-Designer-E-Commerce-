@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+	<meta charset="UTF-8">
+
+	<title>My Orders</title>
+	<style>
+		#body {
+			background: #F7EAE0;
+		}
+		.order td{
+			background: #E8F5E9 !important;
+		}
+		
+	</style>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body id="body">
+
+	<div class="container mt-5">
+		<div class="d-flex justify-content-between mb-4">
+			<h2>
+				My Orders
+			</h2>
+			<a class="btn btn-dark" th:href="@{/customer/dashboard}">
+				Dashboard
+			</a>
+		
+		</div>
+		
+
+		<div class="card shadow">
+
+			<div class="card-body">
+
+				<table class="table table-bordered table-hover">
+
+					<thead class="table-dark">
+
+						<tr>
+
+							<th>Order ID</th>
+
+							<th>Order Date</th>
+
+							<th>Total Amount</th>
+
+							<th>Status</th>
+
+							<th>Action</th>
+
+						</tr>
+
+					</thead>
+
+					<tbody class="order" >
+
+						<tr th:each="order : ${orderList}" >
+
+							<td th:text="${order.order_id}"></td>
+
+							<td th:text="${#temporals.format(order.order_date,'dd-MM-yyyy HH:mm')}"></td>
+
+							<td>
+								₹ <span th:text="${order.total_amount}"></span>
+							</td>
+
+							<td>
+
+								<span class="badge bg-primary" th:text="${order.order_status}">
+								</span>
+
+							</td>
+
+							<td>
+
+								<a class="btn btn-info btn-sm"
+									th:href="@{/customer/order/details/{id}(id=${order.order_id})}">
+									View Details
+								</a>
+								
+								<a class="btn btn-success btn-sm" 
+									th:href="@{/customer/track/{id}(id=${order.order_id})}">
+									Track Order
+								</a>
+
+							</td>
+
+						</tr>
+
+					</tbody>
+
+				</table>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</body>
+
+</html>

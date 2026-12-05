@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login Page</title>
+	<style>
+		#home{
+			background-color: #F7EAE0;
+		}
+		#nav{
+			background-color: black;
+		}
+		#nav a {
+		    color: #CA8F53;
+		    font-weight: bold;
+		}
+		#foottext{
+		     color: #102E4A;
+		    font-weight: bold;
+		    text-align: center;
+		}
+		#foottext h3{
+		    color:#ad9409;
+		}
+		#foottext .list{
+		    color:#6e514f
+		}
+		#register_page,#login_page{
+		    color: #102E4A;
+		}
+		#login_page h3,#register_page h2{
+		    text-align: center;
+		    color:#ad971f;
+		}
+		#login_page h1{
+		    text-align: center;
+		}
+		#register_page button,#login_page button{
+		    background-color:#0B1F32;
+		    margin-top: 10px;
+		    margin-bottom:10px;
+		    color:#F2E3BB;
+		    font-size:15px;
+		    font-weight: bolder;
+		}
+	</style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+    
+	<body id="home">
+	<div class="container-fluid ">
+	    <!--row1 logo and nav bar-->
+	    <div class="row">
+	        <div class="col-auto" >
+	            <img src="pimg/Logo_shop.png" alt="Logo" width="100 px">
+	        </div>
+
+	        <div class="col pt-4 px-0" id="nav">
+	            <ul class="nav nav-pills d-flex justify-content-evenly" >
+	                <li class="nav-item">
+	                    <a class="nav-link "  href="" id="home_active">Home</a>
+	                </li>
+	                <li class="nav-item">
+	                    <a class="nav-link" href="">Contact</a>
+	                </li>
+	                <li class="nav-item">
+	                    <a class="nav-link" href="employee/login">Employee</a>
+	                </li>
+	                
+	            </ul>
+	        </div>
+	    </div>
+	</div> 
+	<div class="container" id="login_page">
+	    <div class="row">
+	        <h1>Golden Thread Designer Dress Showcase </h1>
+	        <h3>The craft is real. The hands that make it are real. The women who deserve it are real.</h3>
+	        <hr>
+	        <div class="col  mt-4">
+	            <img src="pimg/loginimg1.avif" alt="login" class="img-fluid rounded"
+								     style="max-height:400px; width:100%; object-fit:cover;">
+	        </div>
+	        
+	        <div class="col mt-4">    
+	            <h2>Login Here</h2>
+				<div th:if ="${msg}"
+					th:classappend="${msg.equalsIgnoreCase('login successful')}?
+					'alert alert-success alert-dismissible fade show mt-3'
+					:'alert alert-danger alert-dismissible fade show mt-3'"
+					role="alert">
+					<span th:text="${msg}"></span>
+					<button type="button" class="btn-close" data-bs-dismiss="alert"
+					aria-label="Close"></button>
+				</div>
+				
+				<div class="alert alert-warning alert-dismissible fade show"
+				     th:if="${param.unauthorized}">
+				    <strong>Warning!</strong> Please login to continue.
+				    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+				</div>
+	            <form id="loginForm" th:action="@{/loginForm}"
+				th:object="${CustomerLoginDto}" method="post">
+	               
+	                <div class="form-group">
+	                    <label for="">Phone</label>
+	                    <input type="tel" th:field="*{cus_phone}" class="form-control">
+	                	
+						<span class="text-danger"
+						      th:if="${#fields.hasErrors('cus_phone')}"
+						      th:errors="*{cus_phone}">
+						</span>
+					</div>
+	                
+	                <div class="form-group">
+	                    <label for="">Password</label>
+	                    <input type="password" th:field="*{cus_password}" class="form-control">
+						
+						<span class="text-danger"
+							  th:if="${#fields.hasErrors('cus_password')}"
+							  th:errors="*{cus_password}">
+						</span>
+	                </div>
+	               
+	                <button type="submit" class="btn btn-info rounded">Login</button> 
+	            </form>
+	            <h4>Don't have an account? <a class=" h4 text-dark  text-decoration-none " th:href="@{/registerPage}">Register</a> </h4>
+	        </div>
+	    </div>
+	<hr>
+	<!--row3 wordings-->
+	<div id="foottext" class="container-fluid">
+		<div class="row">
+			<h3>About Us</h3>
+			<p class="h5 pt-1"> At Golden Designer Dress!, we believe that fashion is about more than just looking good -
+				it's about expressing your individuality and personality.
+			</p>
+	
+		</div>
+		<div class="row">
+			<h3>Contact Us</h3>
+			<p class="h5 pt-1">
+				Avadi,Chennai<br>
+				Phone number: +91 9827896001<br>
+				Email address: booking@goldendesigner.com<br>
+				Working hours:Monday to Sunday | 9 am to 5 pm<br>
+			</p>
+		</div>
+	</div>
+	    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	  </body>
+	</html>

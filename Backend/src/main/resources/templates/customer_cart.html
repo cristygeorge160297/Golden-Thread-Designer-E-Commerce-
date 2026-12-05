@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+	<meta charset="UTF-8">
+
+	<title>My Cart</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+	<style>
+		body {
+			background: #F7EAE0;
+		}
+
+		.card {
+			border: none;
+			border-radius: 15px;
+			box-shadow: 0px 3px 12px rgba(0, 0, 0, .15);
+			background: #E8F5E9;
+		}
+
+		.table td {
+			vertical-align: middle;
+		}
+
+		img {
+			border-radius: 8px;
+		}
+
+		.total {
+			font-size: 28px;
+			font-weight: bold;
+			color: #198754;
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<div class="container mt-5">
+
+		<div class="card p-4">
+
+			<h3 class="text-center mb-4">
+
+				<i class="bi bi-cart-fill"></i>
+
+				My Shopping Cart
+
+			</h3>
+
+			<div class="alert alert-success" th:if="${msg!=null}" th:text="${msg}">
+			</div>
+
+			<table class="table table-bordered table-hover">
+
+				<thead class="table-dark">
+
+					<tr>
+
+						<th>Image</th>
+
+						<th>Dress</th>
+
+						<th>Price</th>
+
+						<th width="180">Quantity</th>
+
+						<th>Total</th>
+
+						<th>Action</th>
+
+					</tr>
+
+				</thead>
+
+				<tbody>
+
+					<tr th:each="cart : ${cartList}">
+
+						<td>
+
+							<img th:src="@{'/pimg/'+${cart.dress_image}}" width="90" height="90">
+
+						</td>
+
+						<td>
+
+							<h5 th:text="${cart.dress_name}"></h5>
+
+						</td>
+
+						<td>
+
+							₹ <span th:text="${cart.dress_price}"></span>
+
+						</td>
+
+						<td>
+
+							<div class="d-flex justify-content-center align-items-center">
+
+								<a class="btn btn-danger btn-sm"
+									th:href="@{/customer/cart/decrease/{id}(id=${cart.cart_id})}">
+
+									<i class="bi bi-dash"></i>
+
+								</a>
+
+								<span class="mx-3 fw-bold" th:text="${cart.quantity}"></span>
+
+								<a class="btn btn-success btn-sm"
+									th:href="@{/customer/cart/increase/{id}(id=${cart.cart_id})}">
+
+									<i class="bi bi-plus"></i>
+
+								</a>
+
+							</div>
+
+						</td>
+
+						<td>
+
+							₹ <span th:text="${cart.total_price}"></span>
+
+						</td>
+
+						<td>
+
+							<a class="btn btn-outline-danger"
+								th:href="@{/customer/cart/remove/{id}(id=${cart.cart_id})}"
+								onclick="return confirm('Remove this dress?')">
+
+								<i class="bi bi-trash"></i>
+
+							</a>
+
+						</td>
+
+					</tr>
+
+					<tr th:if="${#lists.isEmpty(cartList)}">
+
+						<td colspan="6" class="text-center">
+
+							<h5>Your Cart is Empty</h5>
+
+						</td>
+
+					</tr>
+
+				</tbody>
+
+			</table>
+
+			<hr>
+
+			<div class="row">
+
+				<div class="col-md-6">
+
+					<a class="btn btn-primary" th:href="@{/customer/dress}">
+
+						<i class="bi bi-arrow-left"></i>
+
+						Continue Shopping
+
+					</a>
+
+				</div>
+
+				<div class="col-md-6 text-end">
+
+					<h3>
+
+						Grand Total :
+
+						<span class="total">
+
+							₹ <span th:text="${grandTotal}"></span>
+
+						</span>
+
+					</h3>
+
+					<a class="btn btn-success btn-lg mt-2" th:href="@{/customer/checkout}">
+
+						Proceed to Checkout
+
+					</a>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</body>
+
+</html>

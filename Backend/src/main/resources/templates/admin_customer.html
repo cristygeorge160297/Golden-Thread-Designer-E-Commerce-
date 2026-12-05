@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+	<meta charset="UTF-8">
+
+	<title>Customer Management</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+	<style>
+	
+		body {
+				background: #978F66;
+			}
+
+			.card {
+				border-radius: 15px;
+				background: #E8F5E9 !important;
+				color: #4B1426 !important;
+				box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+			}
+
+			.table {
+				vertical-align: middle;
+			}
+
+			.table td {
+				background: #F7EAE0 !important;
+				color: #4B1426 !important;
+			}
+	</style>
+
+</head>
+
+<body>
+
+	<div class="container mt-4">
+
+		<div class="card p-4">
+
+			<h3 class="text-center mb-4">
+				Customer Management
+			</h3>
+
+			<div class="alert alert-success text-center" th:if="${msg!=null}" th:text="${msg}">
+			</div>
+
+			<form th:action="@{/admin/customer/update}" th:object="${CustomerSignUpDto}" method="post">
+
+				<input type="hidden" th:field="*{cus_id}">
+
+				<div class="row">
+
+					<div class="col-md-6 mb-3">
+
+						<label>Name</label>
+
+						<input type="text" class="form-control" th:field="*{cus_name}">
+
+						<small class="text-danger" th:errors="*{cus_name}">
+						</small>
+
+					</div>
+
+					<div class="col-md-6 mb-3">
+
+						<label>Email</label>
+
+						<input type="email" class="form-control" th:field="*{cus_email}">
+
+						<small class="text-danger" th:errors="*{cus_email}">
+						</small>
+
+					</div>
+
+				</div>
+
+				<div class="row">
+
+					<div class="col-md-6 mb-3">
+
+						<label>Phone</label>
+
+						<input type="text" class="form-control" th:field="*{cus_phone}">
+
+						<small class="text-danger" th:errors="*{cus_phone}">
+						</small>
+
+					</div>
+
+					<div class="col-md-6 mb-3">
+
+						<label>Status</label>
+
+						<select class="form-select" th:field="*{cus_status}">
+
+							<option value="ACTIVE">ACTIVE</option>
+
+							<option value="INACTIVE">INACTIVE</option>
+
+						</select>
+
+					</div>
+
+				</div>
+
+				<div class="text-center">
+
+					<button class="btn btn-primary">
+
+						Update Customer
+
+					</button>
+
+					<a th:href="@{/admin/customers}" class="btn btn-secondary">
+
+						Cancel
+
+					</a>
+
+				</div>
+
+			</form>
+
+		</div>
+
+		<br>
+
+		<div class="card p-4">
+
+			<div class="d-flex justify-content-between mb-3">
+				<h4>
+					Customer List
+				</h4>
+				<a th:href="@{/admin/dashboard}" class="btn btn-dark">
+			
+					Dashboard
+			
+				</a>
+			</div>
+
+			<table class="table table-bordered table-hover">
+
+				<thead class="table-dark">
+
+					<tr>
+
+						<th>ID</th>
+
+						<th>Name</th>
+
+						<th>Email</th>
+
+						<th>Phone</th>
+
+						<th>Status</th>
+
+						<th>Created Date</th>
+
+						<th>Action</th>
+
+					</tr>
+
+				</thead>
+
+				<tbody>
+
+					<tr th:each="customer : ${customerList}">
+
+						<td th:text="${customer.cus_id}"></td>
+
+						<td th:text="${customer.cus_name}"></td>
+
+						<td th:text="${customer.cus_email}"></td>
+
+						<td th:text="${customer.cus_phone}"></td>
+
+						<td>
+
+							<span class="badge bg-success" th:if="${customer.cus_status=='ACTIVE'}">
+
+								ACTIVE
+
+							</span>
+
+							<span class="badge bg-danger" th:if="${customer.cus_status=='INACTIVE'}">
+
+								INACTIVE
+
+							</span>
+
+						</td>
+
+						<td th:text="${#temporals.format(customer.created_date,'dd-MM-yyyy HH:mm')}"></td>
+
+						<td>
+
+							<a class="btn btn-warning btn-sm"
+								th:href="@{/admin/customer/edit/{id}(id=${customer.cus_id})}">
+
+								<i class="bi bi-pencil-square"></i>
+
+								Edit
+
+							</a>
+
+							<a class="btn btn-danger btn-sm"
+								th:href="@{/admin/customer/delete/{id}(id=${customer.cus_id})}"
+								onclick="return confirm('Are you sure you want to delete this customer?')">
+
+								<i class="bi bi-trash"></i>
+
+								Delete
+
+							</a>
+
+						</td>
+
+					</tr>
+
+				</tbody>
+
+			</table>
+
+		</div>
+
+	</div>
+
+</body>
+
+</html>

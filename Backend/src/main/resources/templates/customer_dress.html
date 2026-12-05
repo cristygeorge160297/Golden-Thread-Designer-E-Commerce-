@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Dress Collection</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<style>
+body{
+	background:#F7EAE0;
+}
+
+.card{
+	border:none;
+	border-radius:15px;
+	box-shadow:0px 2px 10px rgba(0,0,0,.15);
+	transition:.3s;
+	background: #E8F5E9;
+}
+
+.card:hover{
+	transform:translateY(-5px);
+	box-shadow:0px 5px 20px rgba(0,0,0,.25);
+}
+
+.card img{
+	height:300px;
+	object-fit:cover;
+	border-radius:15px 15px 0 0;
+}
+
+.price{
+	font-size:22px;
+	font-weight:bold;
+	color:#d63384;
+}
+
+.stock{
+	font-size:14px;
+	font-weight:bold;
+}
+
+.navbar-brand{
+	font-weight:bold;
+	font-size:24px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+	<div class="container">
+
+		<a class="navbar-brand" href="#">
+			Golden Designer Dresses
+		</a>
+
+		<div class="ms-auto">
+			<a class="btn btn-warning position-relative"
+			   th:href="@{/customer/cart}">
+			    <i class="bi bi-cart-fill"></i> Cart
+			</a>
+			
+			<a class="btn btn-outline-light"
+				th:href="@{/customer/dashboard}">
+				<i class="bi bi-house"></i> Dashboard
+			</a>
+
+		</div>
+
+	</div>
+
+</nav>
+
+<div class="container mt-4">
+	
+	<h2 class="text-center mb-4">
+		Our Dress Collection
+	</h2>
+	
+	<div class="alert alert-success text-center" 
+	     th:if="${msg!=null}" th:text="${msg}">
+	</div>
+
+	<div class="row">
+
+		<div class="col-lg-4 col-md-6 mb-4"
+			th:each="dress : ${dressList}">
+
+			<div class="card h-100">
+
+				<img th:src="@{'/pimg/' + ${dress.dress_image}}"
+					class="card-img-top"
+					alt="Dress">
+
+				<div class="card-body">
+
+					<h4 class="card-title"
+						th:text="${dress.dress_name}">
+					</h4>
+
+					<p class="text-muted mb-1">
+						Category :
+						<span th:text="${dress.dress_category}"></span>
+					</p>
+
+					<p class="mb-1">
+						<b>Size :</b>
+						<span th:text="${dress.dress_size}"></span>
+					</p>
+
+					<p class="mb-1">
+						<b>Color :</b>
+						<span th:text="${dress.dress_color}"></span>
+					</p>
+
+					<p class="price">
+						₹ <span th:text="${dress.dress_price}"></span>
+					</p>
+
+					<p class="stock text-success"
+						th:if="${dress.dress_stock > 0}">
+						In Stock (
+						<span th:text="${dress.dress_stock}"></span>
+						Left )
+					</p>
+
+					<p class="stock text-danger"
+						th:if="${dress.dress_stock == 0}">
+						Out of Stock
+					</p>
+
+				</div>
+
+				<div class="card-footer bg-white border-0">
+
+					<div class="d-grid gap-2">
+
+						<a class="btn btn-outline-primary"
+							th:href="@{/customer/dress/view/{id}(id=${dress.dress_id})}">
+							<i class="bi bi-eye"></i>
+							View Details
+						</a>
+
+						<a class="btn btn-success"
+							th:href="@{/customer/cart/add/{id}(id=${dress.dress_id})}"
+							th:if="${dress.dress_stock>0}">
+							<i class="bi bi-cart-plus"></i>
+							Add to Cart
+						</a>
+
+						<button class="btn btn-secondary"
+							disabled
+							th:if="${dress.dress_stock==0}">
+							Out of Stock
+						</button>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</div>
+
+</body>
+</html>

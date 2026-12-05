@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Employee Management</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+	<style>
+		body {
+				background: #978F66;
+			}
+
+			.card {
+				border-radius: 15px;
+				background: #E8F5E9 !important;
+				color: #4B1426 !important;
+			}
+
+			.table {
+				vertical-align: middle;
+			}
+
+			.table td {
+				background: #F7EAE0 !important;
+				color: #4B1426 !important;
+			}
+	</style>
+
+</head>
+
+<body>
+
+	<div class="container mt-4">
+
+		<div class="card p-4">
+
+			<h3 class="text-center mb-4">
+				Employee Management
+			</h3>
+
+			<!-- Message -->
+
+			<div th:if="${msg!=null}" class="alert alert-success text-center" th:text="${msg}">
+			</div>
+
+			<!-- Employee Form -->
+
+			<form th:action="${EmployeeDto.emp_id==null} ?
+                @{/admin/save} :
+                @{/admin/update}" th:object="${EmployeeDto}" method="post">
+
+				<input type="hidden" th:field="*{emp_id}">
+
+				<div class="row">
+
+					<div class="col-md-6 mb-3">
+
+						<label>Name</label>
+
+						<input type="text" class="form-control" th:field="*{emp_name}">
+
+						<small class="text-danger" th:errors="*{emp_name}">
+						</small>
+
+					</div>
+
+					<div class="col-md-6 mb-3">
+
+						<label>Email</label>
+
+						<input type="email" class="form-control" th:field="*{emp_email}">
+
+						<small class="text-danger" th:errors="*{emp_email}">
+						</small>
+
+					</div>
+
+				</div>
+
+				<div class="row">
+
+					<div class="col-md-4 mb-3">
+
+						<label>Phone</label>
+
+						<input type="text" class="form-control" th:field="*{emp_phone}">
+
+					</div>
+
+					<!-- Password only while adding -->
+
+					<div class="col-md-4 mb-3" th:if="${EmployeeDto.emp_id==null}">
+
+						<label>Password</label>
+
+						<input type="password" class="form-control" th:field="*{emp_password}">
+
+					</div>
+
+					<div class="col-md-4 mb-3" th:if="${EmployeeDto.emp_id!=null}">
+
+						<label>Status</label>
+
+						<select class="form-select" th:field="*{emp_status}">
+
+							<option value="ACTIVE">ACTIVE</option>
+
+							<option value="INACTIVE">INACTIVE</option>
+
+						</select>
+
+					</div>
+
+				</div>
+
+				<div class="text-center">
+
+					<button class="btn btn-primary px-4" th:text="${EmployeeDto.emp_id==null}
+                        ? 'Save Employee'
+                        : 'Update Employee'">
+					</button>
+
+					<a th:href="@{/admin/employeePage}" class="btn btn-secondary" th:if="${EmployeeDto.emp_id!=null}">
+						Cancel
+					</a>
+
+				</div>
+
+			</form>
+
+		</div>
+
+		<br>
+
+		<!-- Employee List -->
+
+		<div class="card p-4">
+			<div class="d-flex justify-content-between mb-3">
+				<h4 >
+					Employee List
+				</h4>
+				<a th:href="@{/admin/dashboard}" class="btn btn-dark">
+		
+					Dashboard
+		
+				</a>
+			</div>
+		
+		
+			<table class="table table-bordered table-hover">
+
+				<thead class="table-dark">
+
+					<tr>
+
+						<th>ID</th>
+
+						<th>Name</th>
+
+						<th>Email</th>
+
+						<th>Phone</th>
+
+						<th>Role</th>
+
+						<th>Status</th>
+
+						<th width="150">
+							Action
+						</th>
+
+					</tr>
+
+				</thead>
+
+				<tbody>
+
+					<tr th:each="emp : ${employeeList}">
+
+						<td th:text="${emp.emp_id}"></td>
+
+						<td th:text="${emp.emp_name}"></td>
+
+						<td th:text="${emp.emp_email}"></td>
+
+						<td th:text="${emp.emp_phone}"></td>
+
+						<td th:text="${emp.emp_role}"></td>
+
+						<td>
+
+							<span class="badge bg-success" th:if="${emp.emp_status=='ACTIVE'}">
+								ACTIVE
+							</span>
+
+							<span class="badge bg-danger" th:if="${emp.emp_status=='INACTIVE'}">
+								INACTIVE
+							</span>
+
+						</td>
+
+						<td>
+
+							<a th:href="@{/admin/edit/{id}(id=${emp.emp_id})}" class="btn btn-warning btn-sm">
+
+								<i class="bi bi-pencil-square"></i>
+
+							</a>
+
+							<a th:href="@{/admin/delete/{id}(id=${emp.emp_id})}" class="btn btn-danger btn-sm"
+								onclick="return confirm('Delete Employee?')">
+
+								<i class="bi bi-trash"></i>
+
+							</a>
+
+						</td>
+
+					</tr>
+
+				</tbody>
+
+			</table>
+
+		</div>
+
+	</div>
+
+</body>
+
+</html>

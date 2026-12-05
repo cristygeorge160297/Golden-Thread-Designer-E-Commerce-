@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Admin Dress Management</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+	<style>
+		body {
+			background: #978F66;
+		}
+	
+		.card {
+			border-radius: 15px;
+			box-shadow: 0px 2px 10px rgba(0, 0, 0, .15);
+			background: #E8F5E9 !important;
+			color: #4B1426 !important;
+		}
+	
+		.table {
+			vertical-align: middle;
+		}
+	
+		.table td {
+			background: #F7EAE0 !important;
+			color: #4B1426 !important;
+		}
+	
+		img {
+			border-radius: 8px;
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<div class="container mt-4">
+
+		<div class="card p-4">
+
+			<h3 class="text-center mb-4">
+				Dress Management
+			</h3>
+
+			<div class="alert alert-success text-center" th:if="${msg!=null}" th:text="${msg}">
+			</div>
+
+			<form method="post" th:object="${DressDto}" th:action="${DressDto.dress_id==null} ?
+      		@{/admin/dress/save} : @{/admin/dress/update}">
+
+				<input type="hidden" th:field="*{dress_id}">
+
+				<div class="row">
+
+					<div class="col-md-6 mb-3">
+
+						<label>Dress Name</label>
+
+						<input type="text" class="form-control" th:field="*{dress_name}">
+
+						<small class="text-danger" th:errors="*{dress_name}"></small>
+
+					</div>
+
+					<div class="col-md-6 mb-3">
+
+						<label>Category</label>
+
+						<select class="form-select" th:field="*{dress_category}">
+						    <option value="">Select Category</option>
+						    <option value="Kurti">Kurti</option>
+						    <option value="Saree">Saree</option>
+						    <option value="Gown">Gown</option>
+						    <option value="Lehenga">Lehenga</option>
+						    <option value="Top">Top</option>
+						    <option value="Western Wear">Western Wear</option>
+						</select>
+
+						<small class="text-danger" th:errors="*{dress_category}"></small>
+
+					</div>
+
+				</div>
+
+				<div class="row">
+
+					<div class="col-md-4 mb-3">
+
+						<label>Size</label>
+
+						<select class="form-select" th:field="*{dress_size}">
+						    <option value="">Select Size</option>
+						    <option value="S">S</option>
+						    <option value="M">M</option>
+						    <option value="L">L</option>
+						    <option value="XL">XL</option>
+						    <option value="XXL">XXL</option>
+						</select>
+
+					</div>
+
+					<div class="col-md-4 mb-3">
+
+						<label>Color</label>
+
+						<input type="text" class="form-control" th:field="*{dress_color}">
+
+					</div>
+
+					<div class="col-md-4 mb-3">
+
+						<label>Price</label>
+
+						<input type="number" step="0.01" class="form-control" th:field="*{dress_price}">
+
+					</div>
+
+				</div>
+
+				<div class="row">
+
+					<div class="col-md-4 mb-3">
+
+						<label>Stock</label>
+
+						<input type="number" class="form-control" th:field="*{dress_stock}">
+
+					</div>
+
+					<div class="col-md-4 mb-3">
+
+						<label>Image Name</label>
+
+						<input type="text" class="form-control" placeholder="dress1.jpg" th:field="*{dress_image}">
+
+					</div>
+
+					<div class="col-md-4 mb-3" th:if="${DressDto.dress_id!=null}">
+
+						<label>Status</label>
+
+						<select class="form-select" th:field="*{dress_status}">
+
+							<option value="AVAILABLE">AVAILABLE</option>
+
+							<option value="OUT_OF_STOCK">OUT OF STOCK</option>
+
+						</select>
+
+					</div>
+
+				</div>
+
+				<div class="mb-3">
+
+					<label>Description</label>
+
+					<textarea class="form-control" rows="3" th:field="*{dress_description}">
+</textarea>
+
+				</div>
+
+				<div class="text-center">
+
+					<button class="btn btn-primary px-4" th:text="${DressDto.dress_id==null} ?
+'Save Dress' :
+'Update Dress'">
+					</button>
+
+					<a th:href="@{/admin/dress/getAll}" class="btn btn-secondary" th:if="${DressDto.dress_id!=null}">
+						Cancel
+					</a>
+
+				</div>
+
+			</form>
+
+		</div>
+
+		<br>
+
+		<div class="card p-4">
+			<div class="d-flex justify-content-between mb-3">
+				<h4 >
+					Dress Collection
+				</h4>
+				<a th:href="@{/admin/dashboard}" class="btn btn-dark">
+			
+					Dashboard
+			
+				</a>
+			</div>
+			
+
+			<table class="table table-bordered table-hover">
+
+				<thead class="table-dark">
+
+					<tr>
+
+						<th>ID</th>
+
+						<th>Image</th>
+
+						<th>Name</th>
+
+						<th>Category</th>
+
+						<th>Size</th>
+
+						<th>Color</th>
+
+						<th>Price</th>
+
+						<th>Stock</th>
+
+						<th>Status</th>
+
+						<th width="150">Action</th>
+
+					</tr>
+
+				</thead>
+
+				<tbody>
+
+					<tr th:each="dress : ${dressList}">
+
+						<td th:text="${dress.dress_id}"></td>
+
+						<td>
+
+							<img th:src="@{'/pimg/' + ${dress.dress_image}}" width="70" height="70">
+
+						</td>
+
+						<td th:text="${dress.dress_name}"></td>
+
+						<td th:text="${dress.dress_category}"></td>
+
+						<td th:text="${dress.dress_size}"></td>
+
+						<td th:text="${dress.dress_color}"></td>
+
+						<td>
+							₹ <span th:text="${dress.dress_price}"></span>
+						</td>
+
+						<td th:text="${dress.dress_stock}"></td>
+
+						<td>
+
+							<span class="badge bg-success" th:if="${dress.dress_status=='AVAILABLE'}">
+								AVAILABLE
+							</span>
+
+							<span class="badge bg-danger" th:if="${dress.dress_status=='OUT_OF_STOCK'}">
+								OUT OF STOCK
+							</span>
+
+						</td>
+
+						<td>
+
+							<a class="btn btn-warning btn-sm" th:href="@{/admin/dress/edit/{id}(id=${dress.dress_id})}">
+
+								<i class="bi bi-pencil-square"></i>
+
+							</a>
+
+							<a class="btn btn-danger btn-sm" th:href="@{/admin/dress/delete/{id}(id=${dress.dress_id})}"
+								onclick="return confirm('Delete this Dress?')">
+
+								<i class="bi bi-trash"></i>
+
+							</a>
+
+						</td>
+
+					</tr>
+
+				</tbody>
+
+			</table>
+
+		</div>
+
+	</div>
+
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+
+# Java compiled files
+*.class
+
+# Maven build output
+**/target/
+
+# Gradle build output
+build/
+
+# Eclipse / STS
+.settings/
+.project
+.classpath
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Environment files
+.env
+
+# Local configuration containing secrets
+application-local.properties
+
+# Ignore Maven build folders
+**/target/
+
+# Ignore compiled Java files
+*.class
+
+# Ignore database backup files
+*.bak
